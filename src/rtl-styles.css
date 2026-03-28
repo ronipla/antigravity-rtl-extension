@@ -1,0 +1,69 @@
+/* Antigravity RTL - Broad approach targeting all text content */
+
+/* Apply RTL to the main chat area broadly */
+body p,
+body li,
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6,
+body blockquote,
+body td,
+body th {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* Antigravity specific classes */
+[class*="antigravity"],
+[class*="antigravity"] p,
+[class*="antigravity"] li,
+[class*="antigravity"] h1,
+[class*="antigravity"] h2,
+[class*="antigravity"] h3 {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* Fix list alignment */
+body ul,
+body ol,
+[class*="antigravity"] ul,
+[class*="antigravity"] ol {
+    padding-right: 40px !important;
+    padding-left: 0 !important;
+}
+
+/* Preserve LTR for code and editor elements */
+pre,
+code,
+.monaco-editor,
+.view-line,
+[class*="codicon"],
+[class*="mtk"],
+input,
+.tree-explorer-viewlet-tree-view,
+.explorer-folders-view,
+.outline-tree,
+.search-view,
+.breadcrumb-item,
+.statusbar,
+.menubar,
+.tabs-container,
+.sidebar,
+.activitybar,
+.panel,
+.title-actions {
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+/* Inline code in RTL text */
+p code,
+li code {
+    direction: ltr !important;
+    display: inline-block;
+    unicode-bidi: embed;
+}

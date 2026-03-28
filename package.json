@@ -1,0 +1,69 @@
+{
+    "name": "antigravity-rtl",
+    "displayName": "Antigravity RTL Toggle",
+    "description": "Adds an RTL toggle button to the status bar that injects Hebrew/RTL CSS into the editor/chat interface.",
+    "version": "2.0.0",
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "*"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "antigravityRtl.toggle",
+                "title": "Antigravity: Toggle RTL Support",
+                "icon": "$(arrow-swap)"
+            },
+            {
+                "command": "antigravityRtl.restoreWorkbench",
+                "title": "Antigravity: Restore Original Workbench"
+            }
+        ],
+        "menus": {
+            "editor/title": [
+                {
+                    "command": "antigravityRtl.toggle",
+                    "group": "navigation"
+                }
+            ],
+            "view/title": [
+                {
+                    "command": "antigravityRtl.toggle",
+                    "group": "navigation"
+                }
+            ],
+            "webview/context": [
+                {
+                    "command": "antigravityRtl.toggle",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "antigravityRtl.toggle",
+                "key": "ctrl+shift+alt+r",
+                "mac": "cmd+shift+alt+r",
+                "when": "editorTextFocus || inChat"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "package": "vsce package"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.80.0",
+        "@types/node": "18.x",
+        "typescript": "^5.3.3",
+        "vsce": "^2.15.0"
+    }
+}
